@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take complex parameters $x,y,u,v$ with $|x|=|y|=|u|=|v|=1$",
+      "id": "phase-parameters",
+      "lean_fragment": "∀ x y u v : ℂ,\n    isPhase x → isPhase y → isPhase u → isPhase v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x+y+(xy)^{-1}+u+v+(uv)^{-1}=0.\n\\]\nUnder the unit-modulus conditions above, the displayed sum is zero if and only if the triples $x,y,(xy)^{-1}$ and $u,v,(uv)^{-1}$ are the full root lists of $f_\\alpha$ and $f_{-\\alpha}$ for some $\\alpha\\in\\mathbb C$, where $f_a(t)=t^3-at^2+\\overline a\\,t-1$. Use all such choices, counting repeated roots with multiplicity.",
+      "id": "opposite-root-sums",
+      "lean_fragment": "isPhase x → isPhase y → isPhase u → isPhase v →\n    x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X(x,y,u,v)=\n\\begin{pmatrix}\n1&1&1&1&1&1\\\\\n1&x^2y&xy^2&xy/(uv)&uxy&vxy\\\\\n1&x/y&x^2y&x/u&x/v&uvx\\\\\n1&uvx&uxy&-1&-uxy&-uvx\\\\\n1&x/u&vxy&-x/u&-1&-vxy\\\\\n1&x/v&xy/(uv)&-xy/(uv)&-x/v&-1\n\\end{pmatrix}",
+      "id": "family-representative",
+      "lean_fragment": "![![1, 1, 1, 1, 1, 1],\n      ![1, x ^ 2 * y, x * y ^ 2, x * y / (u * v), u * x * y, v * x * y],\n      ![1, x / y, x ^ 2 * y, x / u, x / v, u * v * x],\n      ![1, u * v * x, u * x * y, -1, -(u * x * y), -(u * v * x)],\n      ![1, x / u, v * x * y, -(x / u), -1, -(v * x * y)],\n      ![1, x / v, x * y / (u * v), -(x * y / (u * v)), -(x / v), -1]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H=\\frac{X(x,y,u,v)}{\\sqrt{6}}",
+      "id": "normalization",
+      "lean_fragment": "let h : Fin 6 → Fin 6 → ℂ :=\n      fun i j => szollosi x y u v i j / ((Real.sqrt 6 : ℝ) : ℂ)\n    normalizedHadamard h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized complex Hadamard matrix of order six is a unitary matrix all of whose entries have squared modulus $1/6$. Its columns form an orthonormal basis mutually unbiased to the standard basis.",
+      "id": "normalized-hadamard",
+      "lean_fragment": "let normalizedHadamard (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    (∀ i j : Fin 6, innerProduct basis basis i j = (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ i j : Fin 6, Complex.normSq (basis i j) = (1 : ℝ) / 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two orthonormal bases are mutually unbiased if every squared cross-basis inner product equals $1/6$.",
+      "id": "cross-inner-products",
+      "lean_fragment": "let mutuallyUnbiased (basisA basisB : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (innerProduct basisA basisB i j) = (1 : ℝ) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $H$ specified below, show that there do not exist normalized complex Hadamard matrices $K$ and $L$ of order six",
+      "id": "extension-witnesses",
+      "lean_fragment": "normalizedHadamard h →\n    ¬ ∃ k l : Fin 6 → Fin 6 → ℂ,\n      normalizedHadamard k ∧ normalizedHadamard l ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H^\\dagger K$, $H^\\dagger L$, and $K^\\dagger L$ are all normalized complex Hadamard matrices",
+      "id": "three-transition-matrices",
+      "lean_fragment": "mutuallyUnbiased h k ∧ mutuallyUnbiased h l ∧ mutuallyUnbiased k l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb C^6$ contains both the standard basis and the columns of any normalized member $H$ of the Szöllősi two-parameter family.",
+      "id": "family-wide-quadruple-exclusion",
+      "lean_fragment": "∀ x y u v : ℂ,\n    isPhase x → isPhase y → isPhase u → isPhase v →\n    x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 →\n    let h : Fin 6 → Fin 6 → ℂ :=\n      fun i j => szollosi x y u v i j / ((Real.sqrt 6 : ℝ) : ℂ)\n    normalizedHadamard h →\n    ¬ ∃ k l : Fin 6 → Fin 6 → ℂ,\n      normalizedHadamard k ∧ normalizedHadamard l ∧\n      mutuallyUnbiased h k ∧ mutuallyUnbiased h l ∧ mutuallyUnbiased k l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b742225fa101c39e61b236e43d839bcd26ee6ea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the unextendibility question for every member of the family, including parameters giving repeated roots. A four-basis extension requires two additional normalized Hadamard matrices. The three pairwise transition matrices among those two matrices and the fixed family member must also be normalized Hadamard.",
+      "credit": "Daniel McNulty and Stefan Weigert posed the family-wide quadruple question in their review. Ferenc Szöllősi introduced the two-parameter Hadamard family and its construction of triples using Zauner’s method. Máté Matolcsi, Ákos K. Matszangosz, Dániel Varga, and Mihály Weiner supplied numerical evidence for the proposed classification of extendible pairs.",
+      "motivation": "In dimension six, three mutually unbiased bases can be constructed, and the existence of four is open in the cited review. The proposed classification of pairs that extend to triples points to the Szöllősi family as a case to resolve after the exclusion of the Fourier family and its transpose.",
+      "statement": "Show that no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb C^6$ contains both the standard basis and the columns of any normalized member $H$ of the Szöllősi two-parameter family.\n\nEquivalently, for every $H$ specified below, show that there do not exist normalized complex Hadamard matrices $K$ and $L$ of order six for which $H^\\dagger K$, $H^\\dagger L$, and $K^\\dagger L$ are all normalized complex Hadamard matrices. The symbol $\\dagger$ denotes conjugate transpose.",
+      "title": "Four-basis unextendibility of Szöllősi pairs in dimension six"
+    },
+    "zh": {
+      "contribution": "Lean 命题逐个覆盖 Szöllősi 族成员，包括产生重根的参数。它将四组延拓表达为两个附加归一化 Hadamard 矩阵的共同存在，要求它们彼此之间及与固定族成员之间的三张转移矩阵均满足 Hadamard 条件。",
+      "credit": "Daniel McNulty 和 Stefan Weigert 在综述中提出整族四组排除问题。Ferenc Szöllősi 用 Zauner 的方法给出了两参数 Hadamard 族和相应的三组构造。Máté Matolcsi、Ákos K. Matszangosz、Dániel Varga 和 Mihály Weiner 为可延拓基对的分类提供了数值证据。",
+      "motivation": "六维空间已知可构造三组互无偏基，而四组是否存在在所引综述中仍是开放问题。对可延拓到三组的基对所提出的分类，使排除 Fourier 族及其转置之后的 Szöllősi 族情形成为一个具体问题。",
+      "statement": "证明在 $\\mathbb C^6$ 中，任选四组两两互无偏的标准正交基，都无法同时包含标准基和 Szöllősi 两参数族任一归一化成员 $H$ 的列基。\n\n等价地，对下述每个 $H$，证明不存在六阶归一化复 Hadamard 矩阵 $K$ 和 $L$，使 $H^\\dagger K$、$H^\\dagger L$ 和 $K^\\dagger L$ 都是归一化复 Hadamard 矩阵。符号 $\\dagger$ 表示共轭转置。",
+      "title": "六维 Szöllősi 族基对的四组不可延拓性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix",
+  "review_scope": {
+    "boundary_cases": "允许内摆线交域的边界和重根。单位模排除零分母。四组间每个交叠条件检验全部列对，包含两基列指标相同的情形，重复基由交叠模平方条件自动排除。",
+    "correspondence": {
+      "conclusion": "每个这样的基对 {I,H} 都无法加入另两组标准正交基形成四组两两互无偏基。以矩阵表述即对每个 H 排除任何一对联合满足三项转移矩阵条件的归一化 Hadamard 矩阵 K、L。",
+      "correspondence": "Target 第 4–10 行编码列内积、酉基和跨基无偏。第 11–24 行保留全部相位参数、平衡式、去相位矩阵及归一化。第 25–27 行的两个矩阵见证对应两组附加基。标准基到 H、K、L 的三条关系由归一化 Hadamard 的平坦条件给出，其余三条由交叉内积谓词给出。https://github.com/lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix/blob/5b742225fa101c39e61b236e43d839bcd26ee6ea/lean/targets/proposition/Target.lean",
+      "definitions": "第 3 页 Definition 1.1、1.2 给出复标准正交基之间的全部模平方交叠为 1/d 和归一化复 Hadamard 的定义。第 54 页式 (7.14) 给出去相位代表及判定参数的两个三次式，H 按同一归一化约定取 X/√6。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=54",
+      "hypotheses": "x、y、u、v 均为单位模复数，两组乘积为一的根列之和相反。方阵 X 在此参数域上有 XX† = 6I，归一化 H 因此自动满足 Lean 的 normalizedHadamard h 前提。",
+      "reviewer": "site-review-d3XIoLlWRNUrEiKDx1aeupa4ig-I4g6IkbxNfcRahPU",
+      "scope": "审核的命题是第 61 页无编号全族排除，也是 Problem 10.6 的四组方向的具体实例。Conjecture 8.1 涉及三组可延拓基对的分类，Problem 10.2 涉及任意四组，Problem 10.5 涉及所有相容矩阵对。归功以第 61 页提问、第 54 页族构造、第 59–60 页开放状态及固定登记为界。https://arxiv.org/pdf/2410.23997v2#page=54 https://arxiv.org/pdf/2410.23997v2#page=59 https://arxiv.org/pdf/2410.23997v2#page=60 https://arxiv.org/pdf/2410.23997v2#page=61 https://arxiv.org/pdf/2410.23997v2#page=78",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 的《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2，2026 年 3 月 26 日，印刷页与 PDF 第 61 页，§8.1 Conjecture 8.1 之后的段落提出 “it would be sufficient to prove that no member of X₆⁽²⁾ is contained in a quadruple.” 第 60 页表 2 以 {I,·} 为基对记法，X₆⁽²⁾ 行的四组栏为问号。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=60 https://arxiv.org/pdf/2410.23997v2#page=61"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Fin 6、有限求和、复共轭、复模平方、实平方根及复数中的除法。原文与命题的对应使用 Viète 公式、方阵酉性及酉变换保持内积。审查以冻结源码、固定 PDF 及所给管理回执为依据。",
+    "domains": "四个参数遍历复单位圆的四重积中满足平衡式的全部点。H、K、L 的行列均由 Fin 6 标号。K、L 的域为任意六阶复矩阵，酉性及全部交叠条件在存在量词内检验。交叠的平方模在实数中等于 1/6。",
+    "nonvacuity": "取 x = y = −1、u = i、v = −i，根列分别为 (−1,−1,1) 和 (i,−i,1)，根和为 −1、1，平衡式成立。H 为归一化酉矩阵，标准基与其列基构成一对互无偏基。综述定理 7.5 进一步给出包含该类基对的三组构造。 https://arxiv.org/pdf/2410.23997v2#page=54",
+    "preparer": "site-publication-5b742225fa101c39e61b236e43d839bcd26ee6ea",
+    "reviewer": "site-review-d3XIoLlWRNUrEiKDx1aeupa4ig-I4g6IkbxNfcRahPU",
+    "source_sha256": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6",
+    "target_digest": "8bb8e32d7eb48f98414dafcf4f540ef0fcc7ad297581e458869ac856fc221de1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Subsection Eight dot One, page sixty-one, in the paragraph immediately after Conjecture Eight dot One.",
+    "path": "README.md",
+    "prior_credit": "Ferenc Szöllősi introduced the two-parameter family and its three-basis construction. The survey records the construction in Theorem Seven dot Five and poses the family-wide four-basis exclusion separately.",
+    "revision": "5b742225fa101c39e61b236e43d839bcd26ee6ea",
+    "sha256": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6"
+  },
+  "source_digest": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6",
+  "sources": {
+    "README.md": {
+      "sha256": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let innerProduct (basisA basisB : Fin 6 → Fin 6 → ℂ) (i j : Fin 6) : ℂ :=\n    Finset.univ.sum (fun r : Fin 6 => star (basisA r i) * basisB r j)\n  let normalizedHadamard (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    (∀ i j : Fin 6, innerProduct basis basis i j = (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ i j : Fin 6, Complex.normSq (basis i j) = (1 : ℝ) / 6)\n  let mutuallyUnbiased (basisA basisB : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (innerProduct basisA basisB i j) = (1 : ℝ) / 6\n  let isPhase (z : ℂ) : Prop := Complex.normSq z = 1\n  let szollosi (x y u v : ℂ) : Fin 6 → Fin 6 → ℂ :=\n    ![![1, 1, 1, 1, 1, 1],\n      ![1, x ^ 2 * y, x * y ^ 2, x * y / (u * v), u * x * y, v * x * y],\n      ![1, x / y, x ^ 2 * y, x / u, x / v, u * v * x],\n      ![1, u * v * x, u * x * y, -1, -(u * x * y), -(u * v * x)],\n      ![1, x / u, v * x * y, -(x / u), -1, -(v * x * y)],\n      ![1, x / v, x * y / (u * v), -(x * y / (u * v)), -(x / v), -1]]\n  ∀ x y u v : ℂ,\n    isPhase x → isPhase y → isPhase u → isPhase v →\n    x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 →\n    let h : Fin 6 → Fin 6 → ℂ :=\n      fun i j => szollosi x y u v i j / ((Real.sqrt 6 : ℝ) : ℂ)\n    normalizedHadamard h →\n    ¬ ∃ k l : Fin 6 → Fin 6 → ℂ,\n      normalizedHadamard k ∧ normalizedHadamard l ∧\n      mutuallyUnbiased h k ∧ mutuallyUnbiased h l ∧ mutuallyUnbiased k l\n",
+    "state": "preparing",
+    "target_digest": "8bb8e32d7eb48f98414dafcf4f540ef0fcc7ad297581e458869ac856fc221de1"
+  },
+  "target_id": "proposition"
+}
