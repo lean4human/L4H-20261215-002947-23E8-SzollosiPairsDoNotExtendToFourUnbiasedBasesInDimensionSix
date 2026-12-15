@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "相位 1、−1 与重复相位都允许。条件未引入实部、相位角区间或根互异的限制。",
+      "clause": "phase-parameters",
+      "conclusion": "量词覆盖全部满足四个单位模条件及下一条平衡式的选择。任何变量取零时其相应前提为假，Lean 的总除法约定因此不影响合格参数域。",
+      "definitions": "第 11 行以 Complex.normSq z = 1 定义 isPhase。复数模非负，所以模平方等于一与模等于一等价。",
+      "dependencies": "Complex.normSq 与复数乘法、逆元。根列的两项输入与其乘积的逆共同确定完整三元组。",
+      "hypotheses": "四个参数都在单位圆上，因而均非零。乘积 xy 与 uv 也非零，所以目标矩阵和两组根列所用的每个分母都非零。",
+      "nonvacuity": "取 x = y = −1、u = i、v = −i。四个参数均为单位模且平衡式成立。",
+      "quantifiers": "外层对 x、y、u、v 分别作复数全称量化，四个单位模条件逐一作为前提。同一个四元组用于其后的平衡式和同一个 H。",
+      "scope_and_credit": "README 第 15 行与 Target 第 19–20 行为逐字对照，第 11 行给出谓词。参数域源自 Szöllősi 的根构造和综述式 (7.14) 后的说明。https://arxiv.org/pdf/2410.23997v2#page=54 https://doi.org/10.1090/S0002-9939-09-10102-8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 α = −1 时 f₋₁ = (t+1)²(t−1)，f₁ = (t−1)(t²+1)，重根合法。若只要求多项式根条件，α = 3 时 f₃ = (t−1)³、f₋₃ = (t−1)(t²+4t+1)，后者有 −2±√3 两个非单位根。修订后的双语前提和 Lean 的四个相位条件均排除此例。",
+      "clause": "opposite-root-sums",
+      "conclusion": "若平衡式为零，取 α = x+y+(xy)⁻¹，第二组根和便是 −α，两组完整根列分别生成 fα 与 f₋α。反向由两个二次项系数读得两根和相反。对于原文交域中的两张单位圆根列，常数项给出根积一，任取前两根后第三根即为所述逆元。因此消去 α 保留原文交域的所有代表。",
+      "definitions": "对任一三元组 (a,b,c)，单位模与 abc = 1 给出 ab + ac + bc = a⁻¹ + b⁻¹ + c⁻¹ = 共轭(a+b+c)。其首一根多项式的常数项为 −1，故正是以根和为参数的 f。",
+      "dependencies": "Viète 公式、单位圆上的共轭等于逆元、复数加法以及根的代数重数。",
+      "hypotheses": "两个三元组的第三根分别定义为 (xy)⁻¹ 和 (uv)⁻¹。Viète 公式的这项推导使用 README 和登记双语均明确保留的四个单位模条件。",
+      "nonvacuity": "x = y = −1、u = i、v = −i 给出根和 −1 与 1。另取三次本原单位根 ω、x = u = 1、y = v = ω，两组根和均为零，给出交域中央的 α = 0。",
+      "quantifiers": "任意通过四个相位前提的参数都接受同一个和式检验。题面的存在量词 α 由第一组根和确定，因此无需在目标中另取 α。",
+      "scope_and_credit": "README 第 17–19 行与 Target 第 20–21 行为逐字对照。综述式 (7.14) 后给出两个三次式及 deltoid 交域，并引 Szöllősi 的构造。https://arxiv.org/pdf/2410.23997v2#page=54 https://doi.org/10.1090/S0002-9939-09-10102-8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重根或相位相等时上述恒等式照常成立，展开式的分母仅为单位模参数或其乘积。",
+      "clause": "family-representative",
+      "conclusion": "令 S = x+y+(xy)⁻¹+u+v+(uv)⁻¹，G = XX†。以一为起点编号，六个对角元皆为 6。上三角非对角元 G₁₂、G₁₃、G₂₃、G₄₅、G₄₆、G₅₆ 依次为 共轭(S)/(xy)、S/x、y·共轭(S)、u·共轭(S)、uv·S、v·共轭(S)，其余九项恒为零，下三角由共轭对称给出。因此 S = 0 时 XX† = 6I。",
+      "definitions": "矩阵 X 是综述式 (7.14) 的去相位代表，第一行和第一列全为一。从公式逐行转录的 36 个有符号单项式与 README、Lean 逐项相等。",
+      "dependencies": "Fin 6、嵌套向量字面量、复数的乘法、自然数幂、除法和共轭。静态逐项展开检查 15 个上三角条目。",
+      "hypotheses": "单位模下每个 X 条目是单位相位的有符号乘积或商，故条目模均为一。由取逆后的四个共轭可用 Laurent 多项式计算行 Gram 矩阵。",
+      "nonvacuity": "代入 x = y = −1、u = i、v = −i，首行保持全一，其余各行模平方之和为六，Gram 恒等式给出六个非零正交行。",
+      "quantifiers": "每组合法参数给出一个 6×6 矩阵。外层向量以第一指标取行，内层向量以第二指标取列，两个指标各遍历 Fin 6。",
+      "scope_and_credit": "README 第 21–29 行与 Target 第 13–18 行为逐字对照。综述 §7.2 式 (7.14) 记录 Szöllősi 的去相位族，分块循环方法源自 Zauner。https://arxiv.org/pdf/2410.23997v2#page=54 https://doi.org/10.1090/S0002-9939-09-10102-8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "缩放因子始终相同且为正。交域边界及重根都无需改变归一化。",
+      "clause": "normalization",
+      "conclusion": "归一化同时给出六个单位正交列与所需的平坦条目。Target 中 normalizedHadamard h 是一个显式前提，对每个原文参数都自动成立，故排除式覆盖整族。",
+      "definitions": "Real.sqrt 6 是正实平方根，嵌入复数后用于逐项除法。每个原条目模平方为一，缩放后即为 1/6。",
+      "dependencies": "实平方根、实数向复数的强制转换、复模平方的乘法性，以及有限维方阵的逆矩阵性质。",
+      "hypotheses": "S = 0 时由行 Gram 展开得到 XX† = 6I。√6 非零，因此 HH† = I。方阵的右逆也是左逆，故 H†H = I。",
+      "nonvacuity": "在合法的重根例 x = y = −1、u = i、v = −i 上，H 首列六个条目均为 1/√6，列范数平方为一。",
+      "quantifiers": "对每个通过相位及平衡式检验的参数四元组，用同一个正实数 √6 缩放全部 36 个条目，所得 h 进入后续结论。",
+      "scope_and_credit": "README 第 30 行与 Target 第 22–24 行为逐字对照。归一化把综述式 (7.14) 展示的模一去相位矩阵写成 Definition 1.2 的酉矩阵。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=54",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "列 Gram 的 i = j 情形固定为 1，i ≠ j 固定为 0，两种情形均在量词内。平坦条件也包含对角条目。",
+      "clause": "normalized-hadamard",
+      "conclusion": "正交归一列给出酉矩阵，且标准基第 i 个向量与该矩阵第 j 列的内积是 Aᵢⱼ。第二个合取项正好给出该列基与标准基的互无偏性。反向由一组与标准基互无偏的标准正交基逐列组成 A，即得到两项条件。",
+      "definitions": "innerProduct 对行指标 r 求和，先共轭第一列对应条目再乘第二列条目。若 A 是列矩阵，则 innerProduct A A i j 正是 (A†A)ᵢⱼ。",
+      "dependencies": "Target 第 4–5 行的 Fintype 有限和与复共轭，Kronecker δ，复模平方及有限维酉矩阵判据。",
+      "hypotheses": "所有矩阵都是复数方阵，阶为六。A†A = I 给出六个线性无关的单位正交列，因而它们张成六维空间。",
+      "nonvacuity": "任一合法 H 满足两项条件。恒等矩阵满足列 Gram 条件，其 0 和 1 条目说明还需检验平坦条件。",
+      "quantifiers": "第一个 ∀ i j 检验全部 36 个列 Gram 条目。第二个 ∀ i j 检验全部 36 个矩阵条目。二者对 h、k、l 使用同一定义。",
+      "scope_and_credit": "README 第 32 行与 Target 第 6–8 行为逐字对照。综述 Definition 1.2 使用酉矩阵及模 1/√6。https://arxiv.org/pdf/2410.23997v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同列指标跨不同基仍须满足 1/6。若两列仅相差单位相位，其内积模平方为一，不能通过检验。",
+      "clause": "cross-inner-products",
+      "conclusion": "A†B 是酉矩阵，因为 (A†B)†(A†B) = B†AA†B = I。逐条目的模平方条件因此充要于 A†B 为归一化 Hadamard。反转配对仅转置并共轭条目，模平方条件等价。",
+      "definitions": "以 A、B 表示两组列基，innerProduct A B i j = Σᵣ 共轭(Aᵣᵢ)Bᵣⱼ = (A†B)ᵢⱼ。Complex.normSq 为内积绝对值的平方，右侧常数在实数中解释。",
+      "dependencies": "Target 第 4–5 行的复内积有限和、复模平方、酉矩阵乘积与共轭转置。",
+      "hypotheses": "在结论的每个应用中 A 与 B 均归一化 Hadamard，故都是酉矩阵且列是标准正交基。",
+      "nonvacuity": "一个标准基向量与合法 H 的任一列给出模平方 1/6。对同一个 H 的两列基作比较，转移矩阵为 I，因而不会误判为互无偏。",
+      "quantifiers": "每对矩阵检验全部有序列指标 (i,j)，包括 i = j。这一检验分别用于 H、K、L 的三组配对。",
+      "scope_and_credit": "README 第 32 行与 Target 第 9–10 行为逐字对照。综述 Definition 1.1 的式 (1.2) 给出全部交叠的模平方条件。https://arxiv.org/pdf/2410.23997v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "命题无需给 k 或 l 加上和 h 同族的条件，也无需另加基的相异谓词。任意相同的两组基至少有一对重合射线，交叠模平方为一，互无偏性已排除这种情形。",
+      "clause": "extension-witnesses",
+      "conclusion": "若有包含 I 与 H 的四组配置，剩下两组可任选顺序作为 k、l。反向若有一个见证对通过全部合取条件，则它们给出四组配置。于是 ¬∃ 的位置与逐个 H 排除延拓一致。",
+      "definitions": "K、L 的列分别表示两组附加基。第 26 行两个合取项同时要求它们为与标准基互无偏的标准正交基。",
+      "dependencies": "复矩阵的列基表示，两个存在量词，共同见证上的合取与外层否定。",
+      "hypotheses": "每组候选见证须同时满足本行的两项归一化条件和下一行的三项互无偏条件。见证允许任意复条目，只受这些条件约束。",
+      "nonvacuity": "单独的 normalizedHadamard k 与 normalizedHadamard l 可以由 k = l = h 满足。交叠合取会排除这组选择。定理 7.5 提供三组存在的背景，使增加两组的要求具有独立数学内容。",
+      "quantifiers": "固定任意合法 H 后，对同一对见证 k、l 的存在性取否定。k 与 l 的类型是任意六阶复矩阵，二者均可随 H 改变。",
+      "scope_and_credit": "README 第 7 行与 Target 第 24–26 行为逐字对照。综述第 61 页的 quadruple 要求增加两组，Szöllősi 的三组构造记录在定理 7.5。https://arxiv.org/pdf/2410.23997v2#page=54 https://arxiv.org/pdf/2410.23997v2#page=61",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换 K 和 L 时前两项互换，第三项转移矩阵取共轭转置，条件等价。对角指标也接受同一模平方检验。",
+      "clause": "three-transition-matrices",
+      "conclusion": "由酉性，三项逐条目的模平方等于 1/6 分别等价于三个转移矩阵为归一化 Hadamard。三条与 I 相连的关系和这三条关系恰好覆盖四组之间六个无序配对。",
+      "definitions": "三个转移矩阵依次对应 (H,K)、(H,L)、(K,L) 三对列基。转移矩阵 (A†B) 的第 (i,j) 项为这两列的复内积。",
+      "dependencies": "酉矩阵乘法、共轭转置及交叠模平方的对称性。",
+      "hypotheses": "H、K、L 归一化 Hadamard 给出它们各自的酉性，同时给出 (I,H)、(I,K)、(I,L) 三条互无偏关系。",
+      "nonvacuity": "若 k = l，则 K†L = I，第三项失败。即使两个附加基分别与 I、H 互无偏，仍须检验 K 和 L 之间的交叠。",
+      "quantifiers": "三项合取引用同一个 h、k、l。每项再量化各自双方的全部列指标。",
+      "scope_and_credit": "README 第 7 行与 Target 第 27 行为逐字对照。转移矩阵表述由综述的 Definition 1.1、Definition 1.2 及 §8.1 的酉转移条件导出。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=61",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文涵盖交域边界、重根及特殊子族参数。四组计数包含标准基与 H，所以附加的见证数恰为二。任意更大配置若含该基对，选取另两组也会形成被排除的四组。",
+      "clause": "family-wide-quadruple-exclusion",
+      "conclusion": "从任意满足 Lean 见证条件的 k、l，可读出 I、H、K、L 四组标准正交基及六条无偏关系。反向把四组中的另两基写成列矩阵，得到同一对 k、l，并满足目标合取。两向都可通过酉同变换和列相位、换序在族代表之间转移，所以冻结命题保留原句的整族四组排除范围。",
+      "definitions": "用全体六阶复矩阵表示列基，用式 (7.14) 的归一化去相位矩阵表示族成员。标准基是 I 的列基，其互无偏条件已由平坦条目编码。",
+      "dependencies": "相位及根列域、矩阵归一化、酉基变换、六对交叠约束，以及否定存在量词的基与矩阵双向转换。",
+      "hypotheses": "任何两个等价代表 H′ = PHQ，其中 P、Q 是置换与对角相位的酉乘积，其相应基对的延拓性质相同。左侧 P 可同时作用于全部基并保持标准基的射线集合，右侧 Q 仅重排列或调整列相位。",
+      "nonvacuity": "合法参数例给出一对 I、H。定理 7.5 的三组 {I,E₁,E₂} 同乘 E₁† 后成为 {E₁†,I,H}，表明相应基对可出现于三组。此处要判定的是是否存在包含该基对的四组。",
+      "quantifiers": "对每个合法参数所给的 H，排除任何包含固定标准基和 H 列基的四组配置。该读法与对所有 H 及后续候选 K、L 的否定存在式一一对应。",
+      "scope_and_credit": "README 第 5 行与 Target 第 19–27 行为逐字对照。McNulty 与 Weigert 在 §8.1 的 Conjecture 8.1 后明确提出无编号的 Szöllősi 整族四组问题。Problem 10.6 提供一般的给定基对不延拓框架。https://arxiv.org/pdf/2410.23997v2#page=54 https://arxiv.org/pdf/2410.23997v2#page=61 https://arxiv.org/pdf/2410.23997v2#page=78",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c3c4d6abd3d44a04ec3b0949121ff05d0e5779b8d874ed4415bc5c0e5cc2630",
+  "repository": "lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix",
+  "reviewer_operation": "site-review-d3XIoLlWRNUrEiKDx1aeupa4ig-I4g6IkbxNfcRahPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix 对应冻结修订 1，源提交 5b742225fa101c39e61b236e43d839bcd26ee6ea。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，registered-context.json 同为 HTTP 200，题号、修订、仓库和发布路径与之相符。README 第 1、5–7、11、15–32 行的题名、陈述、来源和定义与登记英文及同席修订稿逐字相等。登记的 leanStatement、修订稿的 leanStatement、原实施请求的 leanStatement 和两份 Target.lean 均为同样的 1503 字节，SHA-256 为 8bb8e32d7eb48f98414dafcf4f540ef0fcc7ad297581e458869ac856fc221de1。README SHA-256 为 c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6。https://github.com/lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix/blob/5b742225fa101c39e61b236e43d839bcd26ee6ea/README.md https://github.com/lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix/blob/5b742225fa101c39e61b236e43d839bcd26ee6ea/lean/targets/proposition/Target.lean\n\n同席 publication-request.json 的 SHA-256 为 08e179992ba5b3908fa363362bdac4262a2b143c1068d0f4d1b910deb494b270，与前一席正式结果中的值一致。原实施请求摘要为 9804d3fb94c8b5f3e0cd74c41eecf96641e4fa4a0bc3df3cb128e87508dd53ae，修订沿用同一幂等键。对比两个请求后确认，变化集中在顶层英文和两项译文的 assumptions，二者均明确写出根列等价所需的单位模前提。登记的中文假设逐字保留了同席修订。Viète 展开和 α = 3 的反例分别检验修订后的双向等价与参数域，九条逐字证据在相应审计项给出。\n\n以本地固定 PDF 重新核读原文，SHA-256 为 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620，与来源身份记录相符。首页确认作者、题名、版次和日期，第 61 页 §8.1 紧接 Conjecture 8.1 的段落明确要求排除 X₆⁽²⁾ 的任何成员出现在四组中。第 3 页定义内积模平方及归一化 Hadamard，第 54 页式 (7.14) 给出全部矩阵条目和两个根多项式。第 60 页表 2 把该对象明确记为基对 {I,X₆⁽²⁾}。在共同酉变换后可把基对的第一基固定为 I，行、列的置换或单位相位保持所需性质，故代表的全体参数覆盖原文范围。逐项静态展开行 Gram 也验证所有合法参数的 H 都通过显式归一化前提。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=54 https://arxiv.org/pdf/2410.23997v2#page=60 https://arxiv.org/pdf/2410.23997v2#page=61\n\n这条无编号问题具体实现 Problem 10.6 的四组分支。Problem 10.2 的全局排除蕴涵本题。反向要推出 Problem 10.2，可给任意假定的四组选择一个基对，它已处于一个三组中，所以 Conjecture 8.1 的必要方向会把该基对归入 Fourier 族、其转置或 Szöllősi 族。定理 7.7 排除前两族，本题排除最后一族。Problem 10.5 问全部相容矩阵对的分类，其见证条件与本题的联合四组约束各有对应范围。https://arxiv.org/pdf/2410.23997v2#page=61 https://arxiv.org/pdf/2410.23997v2#page=78\n\n冻结登记把本次提问归于综述作者 Daniel McNulty、Stefan Weigert，把两参数构造和三组结果归于 Ferenc Szöllősi。综述 §7.2 定理 7.4–7.5 交代其与 Zauner 分块循环方法的关系，[356] 对应 Szöllősi 2010 年的论文。[271] 的 Matolcsi 等给出三组分类的数值依据。§7.6 记载早期整族排除的推导依赖 [107] 中被 [287] 指出的错误引理。综述定理 7.14 的特定基对与定理 7.15 的 Butson 型限制，以及表 2 的 X₆⁽²⁾ 栏，一并确立该版综述中的结果边界。阅读文案按这个固定版本陈述开放状态。所给项目档案的 Fin 4 RankOneContext 探针先假定四组交叠再推出不相容性，配套资料中整族排除仍缺联合兼容性的排除证明。此次工作为源码静态审查。https://arxiv.org/pdf/2410.23997v2#page=54 https://arxiv.org/pdf/2410.23997v2#page=59 https://arxiv.org/pdf/2410.23997v2#page=60 https://arxiv.org/pdf/2410.23997v2#page=61 https://arxiv.org/pdf/2410.23997v2#page=94 https://doi.org/10.1090/S0002-9939-09-10102-8 https://doi.org/10.1007/s10801-026-01506-x https://doi.org/10.1088/1751-8121/adcb07\n\n实际接受的格式以 remark3Item2 的 request.json、response.json、after.json、disclosure.json 交叉核验。响应和回读均为 HTTP 200，回读的审核状态为 submitted，修订由 1 到 2，披露回执的 outcome 为 accepted 且对象 ID 与响应一致。从基准请求去掉 agentDisclosure 后按键排序，以不转义 Unicode 的紧凑 JSON 序列化重算 SHA-256 得 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与回执的 requestDigest 一致。本件采用该请求的三个冻结坐标和 proposal、audit 的字段及类型。reading 的 en、zh 各只含 motivation、credit、contribution 的纯文字。proposal.clauses 的三字段逐字配对，audit.clauses 逐项同 ID 对应，采用 supported 和 matches。",
+  "source_digest": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6",
+  "target_id": "proposition"
+}
