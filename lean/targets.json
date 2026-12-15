@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-002947-23E8-SzollosiPairsDoNotExtendToFourUnbiasedBasesInDimensionSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8bb8e32d7eb48f98414dafcf4f540ef0fcc7ad297581e458869ac856fc221de1",
+      "source": {
+        "revision": "5b742225fa101c39e61b236e43d839bcd26ee6ea",
+        "path": "README.md",
+        "sha256": "c56b3b7d0a726c1692affdb38b835b85eae8266e2bffeeedd793eb24683500b6",
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Subsection Eight dot One, page sixty-one, in the paragraph immediately after Conjecture Eight dot One.",
+        "prior_credit": "Ferenc Szöllősi introduced the two-parameter family and its three-basis construction. The survey records the construction in Theorem Seven dot Five and poses the family-wide four-basis exclusion separately."
+      },
+      "reading": {
+        "en": {
+          "statement": "Show that no set of four pairwise mutually unbiased orthonormal bases of $\\mathbb C^6$ contains both the standard basis and the columns of any normalized member $H$ of the Szöllősi two-parameter family.\n\nEquivalently, for every $H$ specified below, show that there do not exist normalized complex Hadamard matrices $K$ and $L$ of order six for which $H^\\dagger K$, $H^\\dagger L$, and $K^\\dagger L$ are all normalized complex Hadamard matrices. The symbol $\\dagger$ denotes conjugate transpose.",
+          "title": "Four-basis unextendibility of Szöllősi pairs in dimension six",
+          "value": "Establishing this exclusion would settle the Szöllősi case of the six-dimensional four-basis problem. Together with the Fourier exclusion theorem and the proposed classification of extendible pairs, it would rule out four mutually unbiased bases in dimension six."
+        },
+        "zh": {
+          "statement": "证明在 $\\mathbb C^6$ 中，任选四组两两互无偏的标准正交基，都无法同时包含标准基和 Szöllősi 两参数族任一归一化成员 $H$ 的列基。\n\n等价地，对下述每个 $H$，证明不存在六阶归一化复 Hadamard 矩阵 $K$ 和 $L$，使 $H^\\dagger K$、$H^\\dagger L$ 和 $K^\\dagger L$ 都是归一化复 Hadamard 矩阵。符号 $\\dagger$ 表示共轭转置。",
+          "title": "六维 Szöllősi 族基对的四组不可延拓性",
+          "value": "若能证明该排除命题，就解决了六维四组问题的 Szöllősi 族情形。结合 Fourier 族排除定理及可延拓基对的分类猜想，可排除六维四组互无偏基。"
+        }
+      }
+    }
+  }
 }
